@@ -1,0 +1,15 @@
+FROM golang:1.25.3-alpine AS builder
+
+WORKDIR /app
+
+COPY . .
+
+RUN go build -o main main.go
+
+FROM alpine:latest
+
+WORKDIR /app
+
+COPY --from=builder /app/main /app/main
+
+ENTRYPOINT ["/app/main"]
